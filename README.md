@@ -1,14 +1,14 @@
-📘 Expense Sharing Application (Splitwise-like Backend)
-Overview
+ # **📘 Expense Sharing Application (Splitwise-like Backend)**
+## Overview
 
 This project is a simplified backend implementation of an expense sharing application, similar to Splitwise.
 It allows users to create groups, add shared expenses, track balances, and settle dues.
 
 The focus of this implementation is on clear business logic, clean data modeling, and correct balance calculation, rather than UI or persistence.
 
-🎯 Objectives
+## 🎯 Objectives
 
-The system supports:
+ ### The system supports:
 
 Creating users
 
@@ -20,7 +20,7 @@ Tracking who owes whom
 
 Settling outstanding dues
 
-Supported split types:
+ ### Supported split types:
 
 Equal split
 
@@ -28,7 +28,7 @@ Exact amount split
 
 Percentage split
 
-🛠️ Tech Stack
+## 🛠️ Tech Stack
 
 Java 17+
 
@@ -44,7 +44,7 @@ Postman (for API testing)
 
 No database is used in this implementation.
 
-🧱 System Design
+## 🧱 System Design
 Core Components
 
 User – Represents a participant in expenses
@@ -55,7 +55,7 @@ Expense – Represents a shared cost
 
 Balance Sheet – Tracks who owes whom
 
-📊 Balance Tracking Design
+## 📊 Balance Tracking Design
 
 Balances are stored using the following structure:
 
@@ -79,8 +79,8 @@ Makes settlement simple
 
 Clearly represents financial responsibility
 
-🔄 Expense Split Logic
-1. Equal Split
+## 🔄 Expense Split Logic
+### 1. Equal Split
 
 The total expense amount is divided equally among all participants.
 
@@ -90,7 +90,7 @@ Amount: 600
 Users: 3
 Each owes: 200
 
-2. Exact Split
+### 2. Exact Split
 
 Each user pays an explicitly defined amount.
 
@@ -102,7 +102,7 @@ Example:
   "U3": 200
 }
 
-3. Percentage Split
+### 3. Percentage Split
 
 Each user pays based on a percentage of the total amount.
 Percentages are converted into exact amounts before processing.
@@ -114,7 +114,7 @@ U1 → 50% → 500
 U2 → 30% → 300
 U3 → 20% → 200
 
-💸 Settlement Logic
+## 💸 Settlement Logic
 
 Settlement clears the outstanding balance between two users.
 
@@ -130,7 +130,7 @@ U2 owes U1 ₹0
 
 The balance entry is removed from the balance sheet.
 
-🌐 API Endpoints
+## 🌐 API Endpoints
 Create User
 POST /users
 
@@ -187,7 +187,7 @@ Response:
 
 Settled ₹200 from U2 to U1
 
-⚠️ Assumptions
+## ⚠️ Assumptions
 
 Single payer per expense
 
@@ -201,7 +201,7 @@ No data persistence across server restarts
 
 Expenses are settled fully (no partial settlement)
 
-🔁 Data Persistence Note
+## 🔁 Data Persistence Note
 
 This application uses in-memory storage, so all data is lost when the server restarts.
 
@@ -215,16 +215,16 @@ Avoid unnecessary infrastructure for this assignment
 
 In a production system, a database layer (e.g., PostgreSQL with JPA) can be added without changing the core logic.
 
-🚀 How to Run the Application
+## 🚀 How to Run the Application
 mvn clean
 mvn spring-boot:run
 
 
-The application starts on:
+### The application starts on:
 
 http://localhost:8080
 
-🧠 Design Rationale
+## 🧠 Design Rationale
 
 In-memory approach improves clarity and speed of development
 
@@ -234,7 +234,7 @@ Business logic is isolated from infrastructure concerns
 
 Easy to extend for persistence or UI in future
 
-📌 Future Enhancements
+## 📌 Future Enhancements
 
 Database persistence (JPA + PostgreSQL)
 
